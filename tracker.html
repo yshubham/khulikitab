@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracker — Khuli Kitab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap hdr-inner">
+  <div class="brand">Khuli Kitab <span class="hi">खुली किताब</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="tracker.html" class="on">Tracker</a>
+    <a href="charter.html">Charter</a>
+    <a href="explainers.html">Explainers</a>
+    <a href="join.html">Join</a>
+  </nav>
+</div></header>
+
+<main><div class="section"><div class="wrap">
+  <h1 style="margin-bottom:6px">The Tracker</h1>
+  <p style="color:var(--muted)">Every leak. Every scam. Every time.</p>
+  <div class="filters" style="margin:16px 0 4px">
+    <a href="#" onclick="filterTracker('all')" class="active">All</a>
+    <a href="#" onclick="filterTracker('exam')">Exams</a>
+    <a href="#" onclick="filterTracker('recruit')">Recruitment</a>
+    <a href="#" onclick="filterTracker('accred')">Accreditation</a>
+  </div>
+
+  <table class="tracker-table" id="tracker">
+    <thead><tr><th>When</th><th>What happened</th><th>Type</th><th>Status</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p style="font-size:.8rem;color:var(--muted)">Updated: <span id="updated"></span> · <a href="tracker.json">Raw data (JSON)</a> — take it, use it, cite it.</p>
+  <p>Something missing? <a href="join.html">Report it with a source.</a></p>
+</div></div></main>
+
+<footer><div class="wrap">Khuli Kitab · खुली किताब</div></footer>
+<script>
+const STATUS_CLS = {open:'s-open', partial:'s-partial', resolved:'s-resolved', ongoing:'s-ongoing'};
+function renderTracker(data, filter){
+  const tb = document.querySelector('#tracker tbody');
+  tb.innerHTML = '';
+  data.incidents.filter(i=> filter==='all' || i.module===filter).forEach(i=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${i.date}</td><td><b>${i.title}</b><br><span style="color:var(--muted);font-size:.8rem">${i.detail}</span></td><td><span class="module-tag">${i.module}</span></td><td><span class="status ${STATUS_CLS[i.status]||''}">${i.status}</span></td>`;
+    tb.appendChild(tr);
+  });
+  document.getElementById('updated').textContent = data.updated;
+}
+let DATA;
+fetch('tracker.json').then(r=>r.json()).then(d=>{ DATA=d; renderTracker(d,'all'); });
+function filterTracker(f){ if(DATA) renderTracker(DATA,f); document.querySelectorAll('.filters a').forEach(a=>a.classList.toggle('active',a.textContent.toLowerCase()===f||f==='all'&&a.textContent==='All')); }
+</script>
+</body>
+</html>

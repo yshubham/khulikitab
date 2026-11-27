@@ -1,0 +1,16 @@
+{
+  "updated": "2026-10-16",
+  "incidents": [
+    {"date":"2026-05-12","title":"NEET-UG 2026 cancelled over paper leak","detail":"CBI FIR registered; NTA under fire; mass student protests in Delhi; triggered the CJP movement. Re-exam conducted Aug 2026.","module":"exam","status":"ongoing"},
+    {"date":"2026-03-04","title":"Railway departmental exam paper leak — CBI arrests 26 officials","detail":"Loco-pilot promotion exam; ₹1.17 crore seized; 17 caught red-handed during the exam itself.","module":"recruit","status":"ongoing"},
+    {"date":"2025-07-08","title":"Kerala education marketplace — CEO arrested in exam fraud","detail":"Systematic paper leak operation across multiple exams; commercial operation exposed by media.","module":"exam","status":"ongoing"},
+    {"date":"2025-06-07","title":"Madhya Pradesh constable exam scam — CM orders crackdown after NDTV exposé","detail":"Recruitment exam for police constables; paper sold before exam date; state-level operation.","module":"recruit","status":"ongoing"},
+    {"date":"2025-04-05","title":"West Bengal SSC recruitment scam — SC upholds HC verdict","detail":"Supreme Court upheld Calcutta HC order cancelling thousands of illegal teacher appointments; ₹100+ crore scam; Trinamool government hit.","module":"recruit","status":"partial"},
+    {"date":"2025-02-02","title":"NAAC bribery scandal — CBI arrests inspection committee chairman","detail":"JNU professor and NAAC inspection committee chairman among 10 held; colleges buying A++ ratings.","module":"accred","status":"ongoing"},
+    {"date":"2025-01-30","title":"UGC-NET paper leak — CBI files closure report","detail":"CBI found insufficient evidence to prosecute in the 2024 UGC-NET leak case; widely criticized as whitewash.","module":"exam","status":"resolved"},
+    {"date":"2025-01-07","title":"BPSC paper leak — 3-week protests in Bihar","detail":"Bihar PSC preliminary exam paper leaked; aspirants protested for weeks demanding cancellation and re-exam; partial re-exam ordered.","module":"exam","status":"partial"},
+    {"date":"2024-06-00","title":"NEET-UG 2024 irregularities — grace marks controversy","detail":"1,563 students awarded grace marks for 'lost time'; 67 students scored 720/720; SC ordered NTA to withdraw grace marks and re-test affected candidates.","module":"exam","status":"resolved"},
+    {"date":"2023-03-00","title":"Vyapam scam prosecutions continue (Madhya Pradesh)","detail":"India's largest known exam-fraud operation; 2,000+ arrested since 2013 including politicians, officials, middlemen; ~50 suspicious deaths of witnesses/accused. Trials ongoing a decade later.","module":"recruit","status":"ongoing"},
+    {"date":"2018-01-00","title":"SSC exam paper leak — CBI investigation ordered by SC","detail":"Staff Selection Commission CGL/CHSL papers leaked; SC transferred investigation to CBI; systemic vulnerabilities in SSC exam conduct exposed.","module":"exam","status":"partial"}
+  ]
+}
