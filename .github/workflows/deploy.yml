@@ -16,13 +16,13 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.DEPLOY_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -H 100.94.68.18 >> ~/.ssh/known_hosts 2>/dev/null
+          ssh-keyscan -H 92.5.165.34 >> ~/.ssh/known_hosts 2>/dev/null
 
       - name: Deploy site
         run: |
           rsync -avz --delete \
             -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
-            ./ ubuntu@100.94.68.18:/tmp/khulikitab-new/
-          ssh -i ~/.ssh/deploy_key ubuntu@100.94.68.18 \
+            ./ ubuntu@92.5.165.34:/tmp/khulikitab-new/
+          ssh -i ~/.ssh/deploy_key ubuntu@92.5.165.34 \
             "sudo rsync -a --delete /tmp/khulikitab-new/ /var/www/khulikitab/ && rm -rf /tmp/khulikitab-new"
 
